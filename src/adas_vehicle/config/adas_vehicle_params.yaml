@@ -1,6 +1,9 @@
 obstacle_detection_node:
   ros__parameters:
-    forward_half_angle_deg: 35.0
+    forward_half_angle_deg: 60.0
+    corridor_half_width_m: 0.2
+    corridor_near_half_width_m: 0.125
+    corridor_taper_range_m: 0.75
     safety_distance_m: 1.2
     scan_topic: /scan
 
@@ -9,13 +12,40 @@ acc_node:
     cruise_speed_mps: 3.0
     time_headway_s: 1.5
     min_gap_m: 1.5
+    creep_speed_mps: 0.6
+    creep_hard_stop_m: 0.3
 
 obstacle_avoidance_node:
   ros__parameters:
-    trigger_distance_m: 1.8
+    trigger_distance_m: 3.5
     hemisphere_half_angle_deg: 70.0
-    max_bias_rad: 0.6
+    max_bias_rad: 0.4
+    corridor_half_width_m: 0.2
+    corridor_near_half_width_m: 0.125
+    corridor_taper_range_m: 0.75
+    free_distance_m: 4.5
+    min_free_width_deg: 20.0
+    edge_margin_deg: 12.0
+    lane_return_enabled: true
+    lane_y_m: 0.0
+    wheelbase_m: 0.33
+    lane_time_constant_s: 0.8
+    lane_position_rate_per_s: 0.4
+    lane_max_approach_rad: 0.35
+    lane_max_steer_rad: 0.2
+    lane_give_up_m: 5.0
+    lane_veto_lookahead_m: 2.5
+    lane_veto_margin_deg: 15.0
+    odom_topic: /odom
     scan_topic: /scan
+    pose_source: world
+    world_pose_topic: /world/adas_test_track/pose/info
+    vehicle_name: adas_vehicle
+    speed_cap_enabled: true
+    speed_cap_max_mps: 3.0
+    speed_cap_min_mps: 1.0
+    speed_cap_start_deg: 5.0
+    speed_cap_full_deg: 20.0
 
 vehicle_controller_node:
   ros__parameters:

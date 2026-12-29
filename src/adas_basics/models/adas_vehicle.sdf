@@ -1,0 +1,285 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="adas_vehicle">
+    <static>false</static>
+
+    <!-- Vehicle chassis -->
+    <link name="chassis">
+      <pose>0 0 0.5 0 0 0</pose>
+
+      <inertial>
+        <mass>20</mass>
+        <inertia>
+          <ixx>1.0</ixx>
+          <iyy>2.0</iyy>
+          <izz>2.5</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="chassis_collision">
+        <geometry>
+          <box>
+            <size>1.2 0.7 0.25</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name="chassis_visual">
+        <geometry>
+          <box>
+            <size>1.2 0.7 0.25</size>
+          </box>
+        </geometry>
+
+        <material>
+          <ambient>0.1 0.3 0.8 1</ambient>
+          <diffuse>0.1 0.3 0.8 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Front-left wheel -->
+    <link name="front_left_wheel">
+      <pose>0.35 0.4 0.25 1.5708 0 0</pose>
+
+      <inertial>
+        <mass>1</mass>
+        <inertia>
+          <ixx>0.02</ixx>
+          <iyy>0.02</iyy>
+          <izz>0.02</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="wheel_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.08</length>
+          </cylinder>
+        </geometry>
+      </collision>
+
+      <visual name="wheel_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.08</length>
+          </cylinder>
+        </geometry>
+
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Front-right wheel -->
+    <link name="front_right_wheel">
+      <pose>0.35 -0.4 0.25 1.5708 0 0</pose>
+
+      <inertial>
+        <mass>1</mass>
+        <inertia>
+          <ixx>0.02</ixx>
+          <iyy>0.02</iyy>
+          <izz>0.02</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="wheel_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.08</length>
+          </cylinder>
+        </geometry>
+      </collision>
+
+      <visual name="wheel_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.08</length>
+          </cylinder>
+        </geometry>
+
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Rear-left wheel -->
+    <link name="rear_left_wheel">
+      <pose>-0.35 0.4 0.25 1.5708 0 0</pose>
+
+      <inertial>
+        <mass>1</mass>
+        <inertia>
+          <ixx>0.02</ixx>
+          <iyy>0.02</iyy>
+          <izz>0.02</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="wheel_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.08</length>
+          </cylinder>
+        </geometry>
+      </collision>
+
+      <visual name="wheel_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.08</length>
+          </cylinder>
+        </geometry>
+
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Rear-right wheel -->
+    <link name="rear_right_wheel">
+      <pose>-0.35 -0.4 0.25 1.5708 0 0</pose>
+
+      <inertial>
+        <mass>1</mass>
+        <inertia>
+          <ixx>0.02</ixx>
+          <iyy>0.02</iyy>
+          <izz>0.02</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="wheel_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.08</length>
+          </cylinder>
+        </geometry>
+      </collision>
+
+      <visual name="wheel_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.08</length>
+          </cylinder>
+        </geometry>
+
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <!-- Front-left wheel joint -->
+    <joint name="front_left_joint" type="revolute">
+      <parent>chassis</parent>
+      <child>front_left_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1000000</lower>
+          <upper>1000000</upper>
+          <effort>100</effort>
+          <velocity>20</velocity>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- Front-right wheel joint -->
+    <joint name="front_right_joint" type="revolute">
+      <parent>chassis</parent>
+      <child>front_right_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1000000</lower>
+          <upper>1000000</upper>
+          <effort>100</effort>
+          <velocity>20</velocity>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- Rear-left wheel joint -->
+    <joint name="rear_left_joint" type="revolute">
+      <parent>chassis</parent>
+      <child>rear_left_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1000000</lower>
+          <upper>1000000</upper>
+          <effort>100</effort>
+          <velocity>20</velocity>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- Rear-right wheel joint -->
+    <joint name="rear_right_joint" type="revolute">
+      <parent>chassis</parent>
+      <child>rear_right_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1000000</lower>
+          <upper>1000000</upper>
+          <effort>100</effort>
+          <velocity>20</velocity>
+        </limit>
+      </axis>
+    </joint>
+            <plugin
+      filename="ignition-gazebo-diff-drive-system"
+      name="ignition::gazebo::systems::DiffDrive">
+
+      <left_joint>front_left_joint</left_joint>
+      <right_joint>front_right_joint</right_joint>
+
+      <wheel_separation>0.8</wheel_separation>
+      <wheel_radius>0.15</wheel_radius>
+
+      <odom_publish_frequency>10</odom_publish_frequency>
+
+      <topic>/model/adas_vehicle/cmd_vel</topic>
+      <odom_topic>/model/adas_vehicle/odometry</odom_topic>
+
+      <max_linear_velocity>0.3</max_linear_velocity>
+      <min_linear_velocity>-0.3</min_linear_velocity>
+
+      <max_angular_velocity>0.5</max_angular_velocity>
+      <min_angular_velocity>-0.5</min_angular_velocity>
+
+    </plugin>
+  </model>
+</sdf>
