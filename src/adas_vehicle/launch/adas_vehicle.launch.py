@@ -26,7 +26,7 @@ def generate_launch_description():
     gz_sim = ExecuteProcess(
         cmd=[
             'ign', 'gazebo', '-r', '-s', '--headless-rendering',
-            '--render-engine', 'ogre', world_path,
+            '--render-engine', 'ogre2', world_path,
         ],
         output='screen')
 
@@ -59,6 +59,7 @@ def generate_launch_description():
                 '/odom@nav_msgs/msg/Odometry[ignition.msgs.Odometry',
                 '/tf@tf2_msgs/msg/TFMessage[ignition.msgs.Pose_V',
                 '/scan@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan',
+                '/world/adas_test_track/pose/info@tf2_msgs/msg/TFMessage[ignition.msgs.Pose_V',
             ],
             parameters=[{'use_sim_time': use_sim_time}],
             output='screen')])

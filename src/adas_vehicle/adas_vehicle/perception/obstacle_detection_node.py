@@ -2,10 +2,10 @@
 """
 Obstacle detection from the simulated 2D LiDAR.
 
-Scans the forward sector of the LaserScan and publishes the nearest obstacle's
-range and bearing, and raises a boolean flag when something is inside the
-safety zone directly ahead. This feeds both ACC (distance keeping) and
-obstacle avoidance (steer-around) downstream.
+Publishes the nearest obstacle inside the vehicle's driving corridor (a strip
+as wide as the car plus a margin) and raises a flag when it is inside the
+safety distance. Objects off to the side do not count, so ACC only reacts to
+what is actually in the car's path.
 """
 import math
 
@@ -15,18 +15,29 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import Bool, Float32
 
+from adas_vehicle.control.corridor import nearest_in_corridor
+
 
 class ObstacleDetectionNode(Node):
 
     def __init__(self):
         super().__init__('obstacle_detection_node')
 
-        self.declare_parameter('forward_half_angle_deg', 35.0)
+        self.declare_parameter('forward_half_angle_deg', 60.0)
+        self.declare_parameter('corridor_half_width_m', 0.2)
+        self.declare_parameter('corridor_near_half_width_m', 0.125)
+        self.declare_parameter('corridor_taper_range_m', 0.75)
         self.declare_parameter('safety_distance_m', 1.2)
         self.declare_parameter('scan_topic', '/scan')
 
         self.forward_half_angle = math.radians(
             self.get_parameter('forward_half_angle_deg').value)
+        self.corridor_half_width = self.get_parameter(
+            'corridor_half_width_m').value
+        self.corridor_near = self.get_parameter(
+            'corridor_near_half_width_m').value
+        self.corridor_taper = self.get_parameter(
+            'corridor_taper_range_m').value
         self.safety_distance = self.get_parameter('safety_distance_m').value
         scan_topic = self.get_parameter('scan_topic').value
 
@@ -42,30 +53,27 @@ class ObstacleDetectionNode(Node):
             qos_profile_sensor_data)
 
         self.get_logger().info(
-            f'Obstacle detection watching +/-{math.degrees(self.forward_half_angle):.0f} deg, '
+            f'Obstacle detection: corridor +/-{self.corridor_half_width} m, '
             f'safety distance {self.safety_distance} m')
 
     def _scan_callback(self, msg: LaserScan):
-        best_range = float('inf')
-        best_angle = 0.0
-        angle = msg.angle_min
-        for r in msg.ranges:
-            if abs(angle) <= self.forward_half_angle:
-                if msg.range_min <= r <= msg.range_max and r < best_range:
-                    best_range = r
-                    best_angle = angle
-            angle += msg.angle_increment
+        angles = [msg.angle_min + i * msg.angle_increment
+                  for i in range(len(msg.ranges))]
+        best, best_angle = nearest_in_corridor(
+            angles, msg.ranges, self.corridor_half_width,
+            self.forward_half_angle, msg.range_min, msg.range_max,
+            self.corridor_near, self.corridor_taper)
 
-        if math.isinf(best_range):
-            # nothing seen in the forward sector within sensor range
+        if math.isinf(best):
+            # nothing in the corridor within sensor range
             self.distance_pub.publish(Float32(data=float(msg.range_max)))
             self.angle_pub.publish(Float32(data=0.0))
             self.detected_pub.publish(Bool(data=False))
             return
 
-        self.distance_pub.publish(Float32(data=float(best_range)))
+        self.distance_pub.publish(Float32(data=float(best)))
         self.angle_pub.publish(Float32(data=float(best_angle)))
-        self.detected_pub.publish(Bool(data=best_range <= self.safety_distance))
+        self.detected_pub.publish(Bool(data=best <= self.safety_distance))
 
 
 def main(args=None):
