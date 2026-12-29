@@ -29,6 +29,7 @@ setup(
             'acc_node = adas_vehicle.control.acc_node:main',
             'obstacle_avoidance_node = adas_vehicle.control.obstacle_avoidance_node:main',
             'vehicle_controller_node = adas_vehicle.control.vehicle_controller_node:main',
+            'path_publisher_node = adas_vehicle.visualization.path_publisher_node:main',
         ],
     },
 )

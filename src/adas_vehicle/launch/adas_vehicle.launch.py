@@ -59,6 +59,8 @@ def generate_launch_description():
                 '/odom@nav_msgs/msg/Odometry[ignition.msgs.Odometry',
                 '/tf@tf2_msgs/msg/TFMessage[ignition.msgs.Pose_V',
                 '/scan@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan',
+                '/camera/image_raw@sensor_msgs/msg/Image[ignition.msgs.Image',
+                '/camera/camera_info@sensor_msgs/msg/CameraInfo[ignition.msgs.CameraInfo',
                 '/world/adas_test_track/pose/info@tf2_msgs/msg/TFMessage[ignition.msgs.Pose_V',
             ],
             parameters=[{'use_sim_time': use_sim_time}],
@@ -91,6 +93,12 @@ def generate_launch_description():
                 name='vehicle_controller_node',
                 output='screen',
                 parameters=[params_path, {'use_sim_time': use_sim_time}]),
+            Node(
+                package='adas_vehicle',
+                executable='path_publisher_node',
+                name='path_publisher_node',
+                output='screen',
+                parameters=[{'use_sim_time': use_sim_time}]),
         ])
 
     rviz = Node(

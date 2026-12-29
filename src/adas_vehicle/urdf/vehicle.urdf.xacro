@@ -169,6 +169,25 @@
     <origin xyz="0.05 0 ${chassis_h/2 + 0.085}" rpy="0 0 0"/>
   </joint>
 
+  <!-- ===================== Front camera ===================== -->
+  <link name="camera_link">
+    <visual>
+      <geometry><box size="0.02 0.05 0.02"/></geometry>
+      <material name="camera_black"><color rgba="0.02 0.02 0.02 1.0"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.02"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <!-- front of chassis, slightly above the roof, tilted down 8 deg.
+         Top of the housing (z=0.07) stays below the lidar plane (z=0.105). -->
+    <origin xyz="0.19 0 ${chassis_h/2 + 0.02}" rpy="0 0.14 0"/>
+  </joint>
+
   <xacro:include filename="$(find adas_vehicle)/urdf/vehicle.gazebo.xacro"/>
 
 </robot>
