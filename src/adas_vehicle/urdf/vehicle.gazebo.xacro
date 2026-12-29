@@ -38,7 +38,7 @@
   <gazebo reference="camera_link">
     <sensor name="camera_front" type="camera">
       <always_on>true</always_on>
-      <update_rate>10</update_rate>
+      <update_rate>15</update_rate>
       <visualize>false</visualize>
       <topic>camera/image_raw</topic>
       <gz_frame_id>camera_link</gz_frame_id>
